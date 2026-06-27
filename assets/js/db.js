@@ -874,3 +874,8 @@ const db = {
 
 // Initialize database instantly when db.js is loaded
 db.init();
+
+// Support Node.js/Jest testing
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { db, DEFAULT_EVENTS, DEFAULT_PRAYERS, DEFAULT_INQUIRIES, DEFAULT_BRANCHES };
+}
