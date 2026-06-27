@@ -7,15 +7,9 @@
 
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/shared.css">
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:'Poppins',sans-serif;
-}
-
 :root{
   --navy:#081b2e;
   --blue:#0050a4;
@@ -27,33 +21,15 @@
   --white:#ffffff;
 }
 
-html{ scroll-behavior:smooth; }
-
 body{
   background:#f5fbff;
   color:var(--text);
-  overflow-x:hidden;
 }
 
-a{ text-decoration:none; }
-img{ max-width:100%; display:block; }
+:root{ --scrollbar-color:#69cfff; }
 
-::-webkit-scrollbar{ width:8px; }
-::-webkit-scrollbar-thumb{ background:#69cfff; border-radius:10px; }
-
-/* =========================
-   NAVBAR
-========================= */
+/* page-specific navbar theme (light glass) */
 .navbar{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  z-index:1000;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 60px;
   background:rgba(255,255,255,.72);
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
@@ -63,40 +39,12 @@ img{ max-width:100%; display:block; }
 }
 
 .navbar.scrolled{
-  padding:13px 60px;
   background:rgba(255,255,255,.94);
   box-shadow:0 10px 30px rgba(58,129,173,.14);
 }
 
-.logo{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  color:#102f4d;
-  font-weight:900;
-  font-size:17px;
-}
-
-.logo img{
-  width:42px;
-  height:42px;
-  object-fit:contain;
-  border-radius:50%;
-}
-
-.navbar nav{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  overflow:visible;
-}
-
 .navbar nav a{
-  margin-left:22px;
   color:#102f4d;
-  font-size:14px;
-  font-weight:800;
-  transition:.3s ease;
 }
 
 .navbar nav a:hover,
@@ -105,20 +53,8 @@ img{ max-width:100%; display:block; }
 }
 
 .menu-btn{
-  width:52px;
-  height:52px;
-  border-radius:17px;
   background:linear-gradient(135deg,#0050a4,#69cfff);
-  display:none;
-  justify-content:center;
-  align-items:center;
-  cursor:pointer;
   box-shadow:0 12px 30px rgba(21,101,255,.25);
-}
-
-.menu-btn i{
-  color:#fff;
-  font-size:22px;
 }
 
 /* Dropdown */
@@ -661,86 +597,7 @@ img{ max-width:100%; display:block; }
   line-height:1.8;
 }
 
-/* =========================
-   FOOTER
-========================= */
-.site-footer{
-  background:
-    radial-gradient(circle at top left, rgba(105,207,255,.16), transparent 32%),
-    #081b2e;
-  color:white;
-  padding:70px 7% 28px;
-}
 
-.footer-grid{
-  max-width:1180px;
-  margin:0 auto;
-  display:grid;
-  grid-template-columns:1.4fr 1fr 1fr 1fr;
-  gap:34px;
-}
-
-.footer-brand h3{
-  font-size:22px;
-  margin-bottom:14px;
-}
-
-.footer-brand p,
-.footer-col p,
-.footer-col a{
-  color:rgba(255,255,255,.75);
-  line-height:1.8;
-  font-size:14px;
-}
-
-.footer-col h4{
-  margin-bottom:16px;
-  color:#8edfff;
-}
-
-.footer-col a{
-  display:block;
-  margin-bottom:9px;
-  transition:.3s ease;
-}
-
-.footer-col a:hover{
-  color:#8edfff;
-  transform:translateX(4px);
-}
-
-.socials{
-  display:flex;
-  gap:10px;
-  margin-top:18px;
-}
-
-.socials a{
-  width:42px;
-  height:42px;
-  border-radius:14px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:rgba(255,255,255,.08);
-  color:white;
-  transition:.3s ease;
-}
-
-.socials a:hover{
-  background:#8edfff;
-  color:#081b2e;
-  transform:translateY(-4px);
-}
-
-.footer-bottom{
-  max-width:1180px;
-  margin:35px auto 0;
-  padding-top:24px;
-  border-top:1px solid rgba(255,255,255,.08);
-  text-align:center;
-  color:rgba(255,255,255,.75);
-}
 
 /* =========================
    RESPONSIVE
@@ -1427,104 +1284,11 @@ img{ max-width:100%; display:block; }
   </div>
 </section>
 
-<footer class="site-footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <h3>The Three Are One God Church</h3>
-      <p>
-        A Christ-centered family dedicated to loving God, loving people,
-        and serving communities through worship, discipleship, and ministry.
-      </p>
+<div id="footer"></div>
 
-      <div class="socials">
-        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-      </div>
-    </div>
-
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <a href="index.html">Home</a>
-      <a href="aboutus.html">About Us</a>
-      <a href="branches.html">Branches</a>
-      <a href="ministries.html">Ministries</a>
-      <a href="events.html">Events</a>
-    </div>
-
-    <div class="footer-col">
-      <h4>Connect</h4>
-      <a href="get-involved.html">Get Involved</a>
-      <a href="giving.html">Giving</a>
-      <a href="prayer.html">Prayer Request</a>
-      <a href="contact.html">Contact Us</a>
-    </div>
-
-    <div class="footer-col">
-      <h4>Giving</h4>
-      <p>Tithes & Offering</p>
-      <p>Mission Support</p>
-      <p>Church Building</p>
-      <p>GCash / Bank Transfer</p>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>© 2026 The Three Are One God Church. All rights reserved.</p>
-  </div>
-</footer>
-
+<script src="assets/js/shared.js"></script>
+<script src="components/footer.js"></script>
 <script>
-/* NAVBAR SCROLL */
-window.addEventListener("scroll", () => {
-  const navbar = document.querySelector(".navbar");
-
-  if(window.scrollY > 50){
-    navbar.classList.add("scrolled");
-  }else{
-    navbar.classList.remove("scrolled");
-  }
-});
-
-/* MOBILE MENU */
-const menuBtn = document.getElementById("menu-btn");
-const navMenu = document.getElementById("nav-menu");
-
-menuBtn.addEventListener("click", () => {
-  navMenu.classList.toggle("active");
-});
-
-document.querySelectorAll("#nav-menu a").forEach(link => {
-  link.addEventListener("click", () => {
-    navMenu.classList.remove("active");
-  });
-});
-
-/* GET INVOLVED DROPDOWN */
-document.addEventListener("DOMContentLoaded", function(){
-  const dropdownArrow = document.querySelector(".dropdown-arrow");
-  const dropdownMenu = document.querySelector(".dropdown-menu");
-
-  if(dropdownArrow && dropdownMenu){
-    dropdownArrow.addEventListener("click", function(e){
-      e.preventDefault();
-      e.stopPropagation();
-
-      dropdownMenu.classList.toggle("show");
-      dropdownArrow.classList.toggle("active");
-    });
-
-    dropdownMenu.addEventListener("click", function(e){
-      e.stopPropagation();
-    });
-
-    document.addEventListener("click", function(){
-      dropdownMenu.classList.remove("show");
-      dropdownArrow.classList.remove("active");
-    });
-  }
-});
-
 /* PAYMENT METHOD SELECTOR */
 const choiceButtons = document.querySelectorAll(".choice-btn");
 const giveDetails = document.querySelectorAll(".give-details");
@@ -1583,19 +1347,6 @@ faqItems.forEach(item => {
     }
   });
 });
-
-/* SCROLL REVEAL ANIMATIONS */
-const revealElements = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
-
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      entry.target.classList.add("show");
-    }
-  });
-}, { threshold: 0.14 });
-
-revealElements.forEach(el => revealObserver.observe(el));
 
 </script>
 

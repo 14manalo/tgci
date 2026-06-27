@@ -7,32 +7,16 @@
 
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/shared.css">
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:'Poppins',sans-serif;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
 body{
   background:#eef8ff;
   color:#102f4d;
-  overflow-x:hidden;
 }
 
-::-webkit-scrollbar{
-  width:8px;
-}
-
-::-webkit-scrollbar-thumb{
-  background:#4fc3ff;
-  border-radius:20px;
+:root{
+  --scrollbar-color:#4fc3ff;
 }
 
 /* ===== NAVBAR ===== */
@@ -974,95 +958,7 @@ body{
   line-height:1.5;
 }
 
-/* ===== FOOTER ===== */
-.site-footer{
-  background:#081b2e;
-  color:white;
-  padding:70px 7% 28px;
-  border-top:1px solid rgba(255,255,255,0.08);
-}
 
-.footer-grid{
-  max-width:1180px;
-  margin:0 auto;
-  display:grid;
-  grid-template-columns:1.4fr 1fr 1fr 1fr;
-  gap:34px;
-}
-
-.footer-brand h3{
-  font-size:22px;
-  margin-bottom:14px;
-}
-
-.footer-brand p,
-.footer-col p,
-.footer-col a{
-  color:rgba(255,255,255,0.75);
-  line-height:1.8;
-  font-size:14px;
-}
-
-.footer-col h4{
-  margin-bottom:16px;
-  color:#8edfff;
-}
-
-.footer-col a{
-  display:block;
-  text-decoration:none;
-  margin-bottom:9px;
-  transition:0.3s ease;
-}
-
-.footer-col a:hover{
-  color:#8edfff;
-  transform:translateX(4px);
-}
-
-.socials{
-  display:flex;
-  gap:10px;
-  margin-top:18px;
-}
-
-.socials a{
-  width:42px;
-  height:42px;
-  border-radius:14px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:rgba(255,255,255,0.08);
-  color:white;
-  text-decoration:none;
-}
-
-.footer-bottom{
-  max-width:1180px;
-  margin:35px auto 0;
-  padding-top:24px;
-  border-top:1px solid rgba(255,255,255,0.08);
-  text-align:center;
-  color:rgba(255,255,255,0.75);
-}
-
-/* ANIMATIONS */
-.reveal{
-  opacity:0;
-  transform:translateY(45px);
-  transition:0.85s ease;
-}
-
-.reveal.active{
-  opacity:1;
-  transform:translateY(0);
-}
-
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(40px);}
-  to{opacity:1;transform:translateY(0);}
-}
 
 @keyframes modalPop{
   from{opacity:0;transform:scale(0.92);}
@@ -2438,51 +2334,7 @@ body{
 
 </main>
 
-<footer class="site-footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <h3>The Three Are One God Church</h3>
-      <p>
-        A Christ-centered family dedicated to loving God, loving people,
-        and serving communities through worship, discipleship, and ministry.
-      </p>
-
-      <div class="socials">
-        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-      </div>
-    </div>
-
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <a href="index.html">Home</a>
-      <a href="aboutus.html">About Us</a>
-      <a href="branches.html">Branches</a>
-      <a href="ministries.html">Ministries</a>
-    </div>
-
-    <div class="footer-col">
-      <h4>Events</h4>
-      <a href="#eventsList">Upcoming Events</a>
-      <a href="#eventsList">Church-wide</a>
-      <a href="#eventsList">Branch Events</a>
-      <a href="#eventsList">Past Events</a>
-    </div>
-
-    <div class="footer-col">
-      <h4>Service Info</h4>
-      <p>Sunday Worship</p>
-      <p>9:00 AM & 11:00 AM</p>
-      <p>Midweek Fellowship</p>
-      <p>Wednesday 5:00 PM</p>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>© 2026 The Three Are One God Church. All rights reserved.</p>
-  </div>
-</footer>
+<div id="footer"></div>
 
 <div class="event-modal" id="eventModal">
   <div class="modal-box">
@@ -2507,6 +2359,8 @@ body{
       Register Now
     </a></div>
 
+<script src="assets/js/shared.js"></script>
+<script src="components/footer.js"></script>
 <script src="assets/js/db.js"></script>
 <script>
 const EVENT_LIST = db.events.getAll();
@@ -2749,12 +2603,6 @@ function setupStickyNextEvent(){
   }
 }
 
-/* NAVBAR SCROLL */
-window.addEventListener("scroll", function(){
-  const navbar = document.querySelector(".navbar");
-  navbar.classList.toggle("scrolled", window.scrollY > 50);
-});
-
 /* MODAL CLOSE */
 if(closeModal){
   closeModal.addEventListener("click", () => eventModal.classList.remove("active"));
@@ -2773,29 +2621,6 @@ window.addEventListener("keydown", e => {
     eventModal.classList.remove("active");
   }
 });
-
-/* MOBILE MENU */
-const menuBtn = document.getElementById("menu-btn");
-const navMenu = document.getElementById("nav-menu");
-
-if(menuBtn && navMenu){
-  menuBtn.addEventListener("click", () => navMenu.classList.toggle("active"));
-
-  document.querySelectorAll("#nav-menu a").forEach(link => {
-    link.addEventListener("click", () => navMenu.classList.remove("active"));
-  });
-}
-
-/* REVEAL ANIMATION */
-const revealElements = document.querySelectorAll(".reveal");
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      entry.target.classList.add("active");
-    }
-  });
-},{threshold:0.12});
-revealElements.forEach(el => revealObserver.observe(el));
 
 /* GALLERY SLIDER */
 let galleryIndex = 0;

@@ -531,6 +531,51 @@ const DEFAULT_BRANCHES = [
   }
 ];
 
+/**
+ * _createCollection — factory that builds the getAll / saveAll / getById /
+ * delete methods shared by every CRUD collection.  Collections can extend
+ * the returned object with domain-specific helpers (add, update, etc.).
+ *
+ * @param {string} storageKey  localStorage key, e.g. "tgci_events"
+ * @param {Array}  defaults    seed data returned when nothing is stored
+ */
+function _createCollection(storageKey, defaults) {
+  return {
+    getAll() {
+      db.init();
+      return db._parse(localStorage.getItem(storageKey), defaults);
+    },
+
+    saveAll(list) {
+      localStorage.setItem(storageKey, db._stringify(list));
+      return true;
+    },
+
+    getById(id) {
+      return this.getAll().find(item => item.id === id);
+    },
+
+    delete(id) {
+      let list = this.getAll();
+      const originalLength = list.length;
+      list = list.filter(item => item.id !== id);
+      if (list.length < originalLength) {
+        this.saveAll(list);
+        return true;
+      }
+      return false;
+    }
+  };
+}
+
+/**
+ * _generateId — builds a unique id string used when creating new records.
+ * @param {string} prefix  e.g. "evt", "pry", "inq"
+ */
+function _generateId(prefix) {
+  return prefix + "-" + Date.now() + Math.random().toString(36).substring(2, 5);
+}
+
 const db = {
   // Helper to safely parse JSON
   _parse(val, fallback) {
@@ -571,30 +616,16 @@ const db = {
     this.init();
   },
 
-  // EVENTS CRUD
-  events: {
-    getAll() {
-      db.init();
-      return db._parse(localStorage.getItem("tgci_events"), DEFAULT_EVENTS);
-    },
-
-    saveAll(list) {
-      localStorage.setItem("tgci_events", db._stringify(list));
-      return true;
-    },
-
-    getById(id) {
-      return this.getAll().find(e => e.id === id);
-    },
-
+  // EVENTS CRUD (extends shared collection)
+  events: Object.assign(_createCollection("tgci_events", DEFAULT_EVENTS), {
     add(event) {
       const list = this.getAll();
       const newEvent = {
-        id: "evt-" + Date.now() + Math.random().toString(36).substring(2, 5),
+        id: _generateId("evt"),
         ...event,
         details: Array.isArray(event.details) ? event.details : (event.details || "").split("\n").filter(d => d.trim() !== "")
       };
-      list.unshift(newEvent); // Add to beginning
+      list.unshift(newEvent);
       this.saveAll(list);
       return newEvent;
     },
@@ -612,36 +643,15 @@ const db = {
         return list[index];
       }
       return null;
-    },
-
-    delete(id) {
-      let list = this.getAll();
-      const originalLength = list.length;
-      list = list.filter(e => e.id !== id);
-      if (list.length < originalLength) {
-        this.saveAll(list);
-        return true;
-      }
-      return false;
     }
-  },
+  }),
 
-  // PRAYERS CRUD
-  prayers: {
-    getAll() {
-      db.init();
-      return db._parse(localStorage.getItem("tgci_prayers"), DEFAULT_PRAYERS);
-    },
-
-    saveAll(list) {
-      localStorage.setItem("tgci_prayers", db._stringify(list));
-      return true;
-    },
-
+  // PRAYERS CRUD (extends shared collection)
+  prayers: Object.assign(_createCollection("tgci_prayers", DEFAULT_PRAYERS), {
     add(prayer) {
       const list = this.getAll();
       const newPrayer = {
-        id: "pry-" + Date.now() + Math.random().toString(36).substring(2, 5),
+        id: _generateId("pry"),
         name: prayer.isAnonymous ? "Anonymous" : (prayer.name || "Anonymous"),
         email: prayer.isAnonymous ? "" : (prayer.email || ""),
         phone: prayer.isAnonymous ? "" : (prayer.phone || ""),
@@ -665,36 +675,15 @@ const db = {
         return list[index];
       }
       return null;
-    },
-
-    delete(id) {
-      let list = this.getAll();
-      const originalLength = list.length;
-      list = list.filter(p => p.id !== id);
-      if (list.length < originalLength) {
-        this.saveAll(list);
-        return true;
-      }
-      return false;
     }
-  },
+  }),
 
-  // INQUIRIES CRUD
-  inquiries: {
-    getAll() {
-      db.init();
-      return db._parse(localStorage.getItem("tgci_inquiries"), DEFAULT_INQUIRIES);
-    },
-
-    saveAll(list) {
-      localStorage.setItem("tgci_inquiries", db._stringify(list));
-      return true;
-    },
-
+  // INQUIRIES CRUD (extends shared collection)
+  inquiries: Object.assign(_createCollection("tgci_inquiries", DEFAULT_INQUIRIES), {
     add(inquiry) {
       const list = this.getAll();
       const newInquiry = {
-        id: "inq-" + Date.now() + Math.random().toString(36).substring(2, 5),
+        id: _generateId("inq"),
         name: inquiry.name || "",
         email: inquiry.email || "",
         reason: inquiry.reason || "General Inquiry",
@@ -717,36 +706,11 @@ const db = {
         return list[index];
       }
       return null;
-    },
-
-    delete(id) {
-      let list = this.getAll();
-      const originalLength = list.length;
-      list = list.filter(i => i.id !== id);
-      if (list.length < originalLength) {
-        this.saveAll(list);
-        return true;
-      }
-      return false;
     }
-  },
+  }),
 
-  // DYNAMIC BRANCHES & CHAPTERS DATABASE
-  branches: {
-    getAll() {
-      db.init();
-      return db._parse(localStorage.getItem("tgci_branches"), DEFAULT_BRANCHES);
-    },
-
-    saveAll(list) {
-      localStorage.setItem("tgci_branches", db._stringify(list));
-      return true;
-    },
-
-    getById(id) {
-      return this.getAll().find(b => b.id === id);
-    },
-
+  // DYNAMIC BRANCHES & CHAPTERS DATABASE (extends shared collection)
+  branches: Object.assign(_createCollection("tgci_branches", DEFAULT_BRANCHES), {
     update(id, updatedBranch) {
       const list = this.getAll();
       const index = list.findIndex(b => b.id === id);
@@ -755,7 +719,6 @@ const db = {
           ...list[index],
           ...updatedBranch
         };
-        // Recalculate members count string to be safe
         if (list[index].members) {
           list[index].membersCount = list[index].members.length + " Members";
         }
@@ -771,13 +734,13 @@ const db = {
       if (index !== -1) {
         const branch = list[index];
         if (!branch.members) branch.members = [];
-        
+
         branch.members.push({
           name: member.name || "New Member",
           position: member.position || "Member",
           category: member.category || "youth"
         });
-        
+
         branch.membersCount = branch.members.length + " Members";
         this.saveAll(list);
         return branch;
@@ -802,7 +765,7 @@ const db = {
       }
       return null;
     }
-  },
+  }),
 
   // AUTHENTICATION
   auth: {

@@ -1,0 +1,374 @@
+/* =============================================================
+   SHARED STYLES — extracted from duplicated inline <style> blocks
+   across index, aboutus, branches, events, ministries,
+   get-involved, prayer, contact, and giving pages.
+   ============================================================= */
+
+/* ===== GLOBAL RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+button, input, textarea { font-family: inherit; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-color, #6bd2ff);
+  border-radius: 10px;
+}
+
+/* ===== NAVBAR (structural) ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  transition: 0.4s ease;
+}
+
+.navbar.scrolled {
+  padding: 13px 60px;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #102f4d;
+  text-shadow: none;
+}
+
+.logo img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* ===== NAV LINKS ===== */
+.navbar nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.navbar nav a {
+  margin-left: 22px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+  transition: 0.3s ease;
+}
+
+/* ===== BURGER / MENU BUTTON ===== */
+.menu-btn {
+  width: 52px;
+  height: 52px;
+  background: #1565ff;
+  border-radius: 17px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(21, 101, 255, 0.35);
+}
+
+.menu-btn i {
+  color: #fff;
+  font-size: 22px;
+}
+
+/* ===== NAV DROPDOWN ===== */
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 22px;
+}
+
+.nav-dropdown > a {
+  margin-left: 0 !important;
+  white-space: nowrap;
+}
+
+.dropdown-arrow {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #102f4d;
+  cursor: pointer;
+  z-index: 1002;
+}
+
+.dropdown-arrow i {
+  font-size: 10px;
+  pointer-events: none;
+  transition: 0.25s ease;
+}
+
+.dropdown-arrow.active i {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  width: 170px;
+  background: #fff;
+  padding: 10px 0;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.14);
+  display: none;
+  z-index: 1003;
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-menu a {
+  display: block;
+  margin: 0 !important;
+  padding: 11px 18px;
+  color: #102f4d !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a.current {
+  background: #eef8ff;
+  color: var(--blue, #1565ff) !important;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background:
+    radial-gradient(circle at top left, rgba(107, 210, 255, 0.16), transparent 32%),
+    #081b2e;
+  color: white;
+  padding: 70px 7% 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 34px;
+}
+
+.footer-brand h3 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.footer-brand p,
+.footer-col p,
+.footer-col a {
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.footer-col h4 {
+  margin-bottom: 16px;
+  color: #8edfff;
+}
+
+.footer-col a {
+  display: block;
+  text-decoration: none;
+  margin-bottom: 9px;
+  transition: 0.3s ease;
+}
+
+.footer-col a:hover {
+  color: #8edfff;
+  transform: translateX(4px);
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.socials a {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.socials a:hover {
+  background: #8edfff;
+  color: #081b2e;
+  transform: translateY(-4px);
+}
+
+.footer-bottom {
+  max-width: 1180px;
+  margin: 35px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ===== REVEAL / FADE-UP ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: all 0.85s ease;
+}
+
+.reveal.active,
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(35px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE — NAVBAR ===== */
+@media (max-width: 992px) {
+  .navbar {
+    padding: 18px 20px;
+  }
+
+  .navbar.scrolled {
+    padding: 15px 20px;
+  }
+
+  .logo {
+    font-size: 15px;
+    max-width: 220px;
+    line-height: 1.3;
+  }
+
+  .menu-btn {
+    display: flex;
+  }
+
+  .navbar nav {
+    position: absolute;
+    top: 88px;
+    right: 20px;
+    width: 250px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(15px);
+    border-radius: 24px;
+    padding: 25px;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+  }
+
+  .navbar nav.active {
+    display: flex;
+  }
+
+  .navbar nav a {
+    color: #102f4d;
+    font-size: 15px;
+    margin: 0;
+  }
+
+  /* Dropdown in mobile */
+  .nav-dropdown {
+    margin-left: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .dropdown-menu {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    padding: 0 0 0 14px;
+  }
+}
+
+@media (max-width: 500px) {
+  .navbar {
+    padding: 14px 16px;
+  }
+
+  .logo {
+    font-size: 13px;
+    max-width: 190px;
+  }
+
+  .menu-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+  }
+
+  .navbar nav {
+    top: 75px;
+    left: 14px;
+    right: 14px;
+    width: auto;
+  }
+}
+
+/* ===== RESPONSIVE — FOOTER ===== */
+@media (max-width: 720px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    padding: 55px 20px 26px;
+  }
+}
