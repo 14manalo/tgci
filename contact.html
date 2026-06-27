@@ -1450,11 +1450,9 @@ form.addEventListener("submit", function(e){
     form.reset();
   })
   .catch(function(error){
-    console.log(error);
-    // Graceful offline fallback
-    statusMessage.className = "status-message success";
-    statusMessage.textContent = "Submitted successfully!";
-    form.reset();
+    console.error("EmailJS error:", error);
+    statusMessage.className = "status-message warning";
+    statusMessage.textContent = "Your message was saved, but the email notification could not be sent. Please try again later or contact us directly.";
   })
   .finally(function(){
     sendBtn.disabled = false;

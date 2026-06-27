@@ -544,31 +544,44 @@ const db = {
 
   // Helper to safely stringify JSON
   _stringify(val) {
-    return JSON.stringify(val);
+    try {
+      return JSON.stringify(val);
+    } catch (e) {
+      console.error("JSON stringify error", e);
+      return "[]";
+    }
   },
 
   // Initialize the database and load seed data
   init() {
-    if (!localStorage.getItem("tgci_initialized")) {
-      localStorage.setItem("tgci_events", this._stringify(DEFAULT_EVENTS));
-      localStorage.setItem("tgci_prayers", this._stringify(DEFAULT_PRAYERS));
-      localStorage.setItem("tgci_inquiries", this._stringify(DEFAULT_INQUIRIES));
-      localStorage.setItem("tgci_branches", this._stringify(DEFAULT_BRANCHES));
-      localStorage.setItem("tgci_password", "admin123"); // Default Password
-      localStorage.setItem("tgci_initialized", "true");
-      console.log("TGCI Virtual Database initialized successfully with default records.");
-    } else if (!localStorage.getItem("tgci_branches")) {
-      // Gracefully support database upgrade to Phase 2
-      localStorage.setItem("tgci_branches", this._stringify(DEFAULT_BRANCHES));
-      console.log("TGCI Virtual Database upgraded to Phase 2: branches seeded successfully.");
+    try {
+      if (!localStorage.getItem("tgci_initialized")) {
+        localStorage.setItem("tgci_events", this._stringify(DEFAULT_EVENTS));
+        localStorage.setItem("tgci_prayers", this._stringify(DEFAULT_PRAYERS));
+        localStorage.setItem("tgci_inquiries", this._stringify(DEFAULT_INQUIRIES));
+        localStorage.setItem("tgci_branches", this._stringify(DEFAULT_BRANCHES));
+        localStorage.setItem("tgci_password", "admin123"); // Default Password
+        localStorage.setItem("tgci_initialized", "true");
+        console.log("TGCI Virtual Database initialized successfully with default records.");
+      } else if (!localStorage.getItem("tgci_branches")) {
+        // Gracefully support database upgrade to Phase 2
+        localStorage.setItem("tgci_branches", this._stringify(DEFAULT_BRANCHES));
+        console.log("TGCI Virtual Database upgraded to Phase 2: branches seeded successfully.");
+      }
+    } catch (e) {
+      console.error("Database initialization failed (localStorage may be unavailable):", e);
     }
   },
 
   // RESET Database to defaults
   reset() {
-    localStorage.removeItem("tgci_initialized");
-    localStorage.removeItem("tgci_branches");
-    this.init();
+    try {
+      localStorage.removeItem("tgci_initialized");
+      localStorage.removeItem("tgci_branches");
+      this.init();
+    } catch (e) {
+      console.error("Database reset failed:", e);
+    }
   },
 
   // EVENTS CRUD
@@ -579,8 +592,13 @@ const db = {
     },
 
     saveAll(list) {
-      localStorage.setItem("tgci_events", db._stringify(list));
-      return true;
+      try {
+        localStorage.setItem("tgci_events", db._stringify(list));
+        return true;
+      } catch (e) {
+        console.error("Failed to save events:", e);
+        return false;
+      }
     },
 
     getById(id) {
@@ -634,8 +652,13 @@ const db = {
     },
 
     saveAll(list) {
-      localStorage.setItem("tgci_prayers", db._stringify(list));
-      return true;
+      try {
+        localStorage.setItem("tgci_prayers", db._stringify(list));
+        return true;
+      } catch (e) {
+        console.error("Failed to save prayers:", e);
+        return false;
+      }
     },
 
     add(prayer) {
@@ -687,8 +710,13 @@ const db = {
     },
 
     saveAll(list) {
-      localStorage.setItem("tgci_inquiries", db._stringify(list));
-      return true;
+      try {
+        localStorage.setItem("tgci_inquiries", db._stringify(list));
+        return true;
+      } catch (e) {
+        console.error("Failed to save inquiries:", e);
+        return false;
+      }
     },
 
     add(inquiry) {
@@ -739,8 +767,13 @@ const db = {
     },
 
     saveAll(list) {
-      localStorage.setItem("tgci_branches", db._stringify(list));
-      return true;
+      try {
+        localStorage.setItem("tgci_branches", db._stringify(list));
+        return true;
+      } catch (e) {
+        console.error("Failed to save branches:", e);
+        return false;
+      }
     },
 
     getById(id) {
@@ -819,8 +852,13 @@ const db = {
     changePassword(newPassword) {
       db.init();
       if (!newPassword || newPassword.trim().length < 4) return false;
-      localStorage.setItem("tgci_password", newPassword.trim());
-      return true;
+      try {
+        localStorage.setItem("tgci_password", newPassword.trim());
+        return true;
+      } catch (e) {
+        console.error("Failed to save password:", e);
+        return false;
+      }
     },
 
     isLoggedIn() {

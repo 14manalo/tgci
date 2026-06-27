@@ -2098,6 +2098,9 @@
         updateEventImagePreview(base64Data);
         showToast("Image imported successfully!", "success");
       };
+      reader.onerror = function () {
+        showToast("Failed to read the image file. Please try a different file.", "danger");
+      };
       reader.readAsDataURL(file);
       input.value = ""; // Clear file input
     }
@@ -2137,8 +2140,12 @@
       };
 
       if (id) {
-        db.events.update(id, evtData);
-        showToast("Event details successfully updated!", "success");
+        const result = db.events.update(id, evtData);
+        if (result) {
+          showToast("Event details successfully updated!", "success");
+        } else {
+          showToast("Failed to update event. The event may no longer exist.", "danger");
+        }
       } else {
         db.events.add(evtData);
         showToast("New church event published successfully!", "success");
@@ -2154,8 +2161,11 @@
 
     function deleteEvent(id) {
       if (confirm("Are you sure you want to permanently delete this church event?")) {
-        db.events.delete(id);
-        showToast("Event successfully removed from system.", "success");
+        if (db.events.delete(id)) {
+          showToast("Event successfully removed from system.", "success");
+        } else {
+          showToast("Could not delete event. It may have already been removed.", "danger");
+        }
         renderEventsTable();
       }
     }
@@ -2229,8 +2239,12 @@
     }
 
     function changePrayerStatus(id, newStatus) {
-      db.prayers.updateStatus(id, newStatus);
-      showToast(`Prayer status updated to "${newStatus}"!`, "success");
+      const result = db.prayers.updateStatus(id, newStatus);
+      if (result) {
+        showToast(`Prayer status updated to "${newStatus}"!`, "success");
+      } else {
+        showToast("Failed to update prayer status. The request may no longer exist.", "danger");
+      }
       renderPrayersTable();
     }
 
@@ -2254,8 +2268,11 @@
 
     function deletePrayer(id) {
       if (confirm("Are you sure you want to permanently delete this prayer request?")) {
-        db.prayers.delete(id);
-        showToast("Prayer record deleted.", "success");
+        if (db.prayers.delete(id)) {
+          showToast("Prayer record deleted.", "success");
+        } else {
+          showToast("Could not delete prayer request. It may have already been removed.", "danger");
+        }
         renderPrayersTable();
       }
     }
@@ -2347,8 +2364,11 @@
 
     function deleteMessage(id) {
       if (confirm("Are you sure you want to permanently delete this contact inquiry message?")) {
-        db.inquiries.delete(id);
-        showToast("Inquiry message deleted.", "success");
+        if (db.inquiries.delete(id)) {
+          showToast("Inquiry message deleted.", "success");
+        } else {
+          showToast("Could not delete message. It may have already been removed.", "danger");
+        }
         renderMessagesTable();
       }
     }
@@ -2368,16 +2388,22 @@
     }
 
     function exportData() {
-      const json = db.backup.exportJSON();
-      const blob = new Blob([json], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "tgci_database_backup.json";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      showToast("Virtual database exported successfully!", "success");
+      try {
+        const json = db.backup.exportJSON();
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "tgci_database_backup.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Virtual database exported successfully!", "success");
+      } catch (e) {
+        console.error("Export failed:", e);
+        showToast("Failed to export database. Please try again.", "danger");
+      }
     }
 
     function triggerImport() {
@@ -2399,6 +2425,9 @@
         } else {
           showToast("Failed to restore. Please ensure it's a valid TGCI backup JSON file.", "danger");
         }
+      };
+      reader.onerror = function () {
+        showToast("Failed to read the backup file. Please try a different file.", "danger");
       };
       reader.readAsText(file);
       e.target.value = ""; // clear file
@@ -2544,7 +2573,11 @@
         return;
       }
 
-      db.branches.addMember(branchId, { name, position, category });
+      const result = db.branches.addMember(branchId, { name, position, category });
+      if (!result) {
+        showToast("Failed to add member. The branch may no longer exist.", "danger");
+        return;
+      }
       showToast(`${name} added to branch roster successfully!`, "success");
 
       // Reset inputs
@@ -2561,8 +2594,12 @@
 
       const branchId = select.value;
       if (confirm(`Are you sure you want to permanently remove ${memberName} from this chapter's ministry roster?`)) {
-        db.branches.deleteMember(branchId, memberName);
-        showToast(`${memberName} removed from branch roster successfully.`, "success");
+        const result = db.branches.deleteMember(branchId, memberName);
+        if (result) {
+          showToast(`${memberName} removed from branch roster successfully.`, "success");
+        } else {
+          showToast(`Could not remove ${memberName}. They may have already been removed.`, "danger");
+        }
         onBranchChange();
       }
     }

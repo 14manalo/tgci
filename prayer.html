@@ -2009,10 +2009,8 @@
           })
           .catch(function (error) {
             console.error("EmailJS error:", error);
-            // Even if EmailJS fails, the local DB saved it successfully.
-            statusMessage.className = "status-message success";
-            statusMessage.textContent = "Submitted successfully!";
-            form.reset();
+            statusMessage.className = "status-message warning";
+            statusMessage.textContent = "Your prayer request was saved, but the email notification could not be sent. Please try again later or contact us directly.";
           })
           .finally(function () {
             submitBtn.disabled = false;
