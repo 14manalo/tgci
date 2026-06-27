@@ -21,6 +21,9 @@ document.addEventListener("DOMContentLoaded", function() {
             const script = document.createElement('script');
             script.id = 'bootstrap-js';
             script.src = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js';
+            script.onerror = function () {
+                console.error("Failed to load Bootstrap JS from CDN. Some interactive features may not work.");
+            };
             document.body.appendChild(script);
         }
 
